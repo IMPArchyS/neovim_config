@@ -1,2 +1,3 @@
--- require("archys")
-require("lite")
+-- neocode / lite
+local profile = "neocode"
+require(profile)
