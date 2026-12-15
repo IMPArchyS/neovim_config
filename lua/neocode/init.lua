@@ -23,6 +23,7 @@ local M = {
             "intelephense",
             "html",
             "cssls",
+            "csharp_ls",
         },
         treesitter = {
             "lua",
@@ -35,6 +36,7 @@ local M = {
             "html",
             "css",
             "json",
+            "c_sharp",
         },
         formatters = {
             lua = { "stylua" },
@@ -45,6 +47,7 @@ local M = {
             json = { "prettier" },
             python = { "black" },
             php = { "pint" },
+            cs = { "csharpier" },
         },
     },
 }

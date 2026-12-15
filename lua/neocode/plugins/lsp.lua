@@ -1,15 +1,24 @@
 return {
-    { "mason-org/mason.nvim", cmd = "Mason", opts = {} },
+    {
+        "mason-org/mason.nvim",
+        cmd = "Mason",
+        opts = {
+            registries = {
+                "github:mason-org/mason-registry",
+                "github:Crashdummyy/mason-registry",
+            },
+        },
+    },
     {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
         event = "VeryLazy",
         dependencies = { "mason-org/mason.nvim" },
         config = function()
-            local formatters = require("neocode").config.formatters
+            local cfg = require("neocode").config
             local seen = {}
             local tools = {}
 
-            for _, list in pairs(formatters) do
+            for _, list in pairs(cfg.formatters or {}) do
                 for _, name in ipairs(list) do
                     if not seen[name] then
                         seen[name] = true
@@ -59,6 +68,11 @@ return {
                 automatic_enable = true,
             })
         end,
+    },
+    {
+        "seblyng/roslyn.nvim",
+        ft = "cs",
+        opts = {},
     },
     {
         "stevearc/conform.nvim",
